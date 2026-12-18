@@ -1,0 +1,273 @@
+:root {
+  --bg-dark: #121212;
+  --bg-panel: #1e1e1e;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --primary: #007bff;
+  --primary-hover: #0056b3;
+  --border-color: #333333;
+  --paper-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Topbar */
+.topbar {
+  height: 60px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background-color: var(--border-color);
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar Form */
+.form-sidebar {
+  width: 300px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: white;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Canvas Wrapper */
+.canvas-wrapper {
+  flex: 1;
+  background-color: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 40px;
+}
+
+/* A4 Paper Setup */
+.a4-paper {
+  background-color: var(--paper-bg);
+  width: 297mm;
+  height: 210mm;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  justify-content: stretch;
+  align-content: stretch;
+  gap: 0;
+  padding: 9mm 10mm; /* บน-ล่าง 9mm, ซ้าย-ขวา 10mm */
+  box-sizing: border-box;
+}
+
+/* Single Label Card */
+.label-card {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  padding: 5mm;
+  gap: 5mm;
+  background-color: white;
+  color: black;
+  box-sizing: border-box;
+}
+
+.qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 15px; 
+  flex: 1;
+  align-self: flex-start;
+  margin-top: 5mm; /* ขยับลงมาให้พอดีกับขอบบน QR Code */
+}
+
+.text-line {
+  display: flex;
+  flex-direction: column;
+}
+
+.material-line .value {
+  font-size: 16pt;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+.date-line .value {
+  font-size: 10pt;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+/* Printing logic */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  body, html, #root, .app-container, .main-content {
+    background: transparent !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print, .canvas-wrapper {
+    display: none !important;
+    padding: 0 !important;
+  }
+  
+  body {
+    visibility: hidden;
+  }
+  
+  .a4-paper {
+    visibility: visible;
+    position: relative;
+    box-shadow: none !important;
+    /* To ensure it perfectly matches the A4 paper */
+    width: 297mm;
+    height: 210mm;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  /* Reset layout so multiple pages render correctly */
+  .canvas-wrapper {
+    display: block !important;
+  }
+
+  /* ซ่อนเส้นขอบตอนปริ้นตามที่ผู้ใช้ต้องการ (เนื่องจากใช้กระดาษสติ๊กเกอร์ตัดมาแล้ว) */
+  .label-card {
+    border: none !important;
+  }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
