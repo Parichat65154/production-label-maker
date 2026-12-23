@@ -4,6 +4,8 @@
 
 A web app that generates production labels (barcode + QR) for a foam-moulding factory and prints them on A4 sheets.
 
+![A4 sheet of QR labels, sample data](docs/label-sheet.jpg)
+
 ## ฟีเจอร์
 
 - เลือกวัสดุ/สินค้าจากฐานข้อมูล Material Code แล้วสร้างฉลากอัตโนมัติ
